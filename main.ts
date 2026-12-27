@@ -1,11 +1,7 @@
-import { readFileSync, writeFileSync, readdirSync } from "node:fs";
+const fs = require("node:fs");
 
-const fileName = readdirSync("/input")[0];
-const text = readFileSync("/input/" + fileName, "utf8");
-const lines = text.split("\n");
-if (lines[lines.length - 1] === "") {
-  lines.pop();
-}
-const reversedLines = lines.map((line) => [...line].reverse().join(""));
-const answer = lines.length === 0 ? "" : reversedLines.join("\n") + "\n";
-writeFileSync("/output/" + fileName.replace(/\.in$/, ".out"), answer);
+const fileName = fs.readdirSync("/input")[0];
+let text = fs.readFileSync("/input/" + fileName, "utf8");
+text = text.replace(/[^\n]+/g, (line) => [...line].reverse().join(""));
+if (text && !text.endsWith("\n")) text += "\n";
+fs.writeFileSync("/output/" + fileName.replace(/\.in$/, ".out"), text);
